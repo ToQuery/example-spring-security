@@ -32,6 +32,16 @@
             "mainClass": "io.github.toquery.example.spring.security.oauth2.resource.ExampleSpringSecurityOauth2ResourceServerApplication",
             "projectName": "example-spring-security-oauth2-resource-server",
             "args": ""
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ExampleSpringSecurityAclApplication<example-spring-security-acl>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "io.github.toquery.example.spring.security.acl.ExampleSpringSecurityAclApplication",
+            "projectName": "example-spring-security-acl",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

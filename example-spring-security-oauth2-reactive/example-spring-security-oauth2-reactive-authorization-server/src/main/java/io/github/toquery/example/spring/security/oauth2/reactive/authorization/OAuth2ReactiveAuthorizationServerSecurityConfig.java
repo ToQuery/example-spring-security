@@ -78,50 +78,52 @@ public class OAuth2ReactiveAuthorizationServerSecurityConfig {
             .build();
 
     // 这里应该用于客户端
-    @Bean
-    public ReactiveClientRegistrationRepository clientRegistrations() {
-//                .resourceIds("example-spring-security-oauth2-resource-server")
-//                // 自动授权，无需人工手动点击 approve
-//                .autoApprove(true)
-//                .redirectUris("http://localhost:8080/login/oauth2/code/gateway")
-//                .accessTokenValiditySeconds(120)
-//                .refreshTokenValiditySeconds(240000);
-
-        RegisteredClient example = RegisteredClient.from(defaultRegisteredClient)
-                .id(UUID.randomUUID().toString())
-                .clientId("app-1")
-                .clientName("app-1")
-                .clientSecret("{noop}123456")
-                .redirectUri("http://127.0.0.1:1234/oidc-client/sample.html")
-                .redirectUri("http://127.0.0.1:1234/code-flow-duendesoftware/sample.html")
-                .redirectUri("http://127.0.0.1:1234/code-flow-duendesoftware/sample-silent.html")
-                .build();
-
-
-        return new InMemoryReactiveClientRegistrationRepository(clientRegistration);
-    }
+//    @Bean
+//    public ReactiveClientRegistrationRepository clientRegistrations() {
+////                .resourceIds("example-spring-security-oauth2-resource-server")
+////                // 自动授权，无需人工手动点击 approve
+////                .autoApprove(true)
+////                .redirectUris("http://localhost:8080/login/oauth2/code/gateway")
+////                .accessTokenValiditySeconds(120)
+////                .refreshTokenValiditySeconds(240000);
+//
+//        RegisteredClient example = RegisteredClient.from(defaultRegisteredClient)
+//                .id(UUID.randomUUID().toString())
+//                .clientId("app-1")
+//                .clientName("app-1")
+//                .clientSecret("{noop}123456")
+//                .redirectUri("http://127.0.0.1:1234/oidc-client/sample.html")
+//                .redirectUri("http://127.0.0.1:1234/code-flow-duendesoftware/sample.html")
+//                .redirectUri("http://127.0.0.1:1234/code-flow-duendesoftware/sample-silent.html")
+//                .build();
+//
+//
+//        return new InMemoryReactiveClientRegistrationRepository(clientRegistration);
+//    }
 
 
     @Bean
     SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
-        return http.authorizeExchange()
-                .pathMatchers("/about").permitAll()
-                .anyExchange().authenticated()
-                .and().oauth2Login()
-                .and().build();
+        return http
+                .authorizeExchange((exchanges) -> {
+                    exchanges.pathMatchers("/about").permitAll();
+                    exchanges.anyExchange().authenticated();
+                })
+                .oauth2Login(oauth2Login -> {})
+                .build();
     }
 
     @Bean
     public MapReactiveUserDetailsService userDetailsService() {
         UserDetails user = User
                 .withUsername("user")
-                .password(passwordEncoder().encode("password"))
+                .password("password")
                 .roles("USER")
                 .build();
 
         UserDetails admin = User
                 .withUsername("admin")
-                .password(passwordEncoder().encode("123456"))
+                .password("123456")
                 .roles("ADMIN")
                 .build();
 
@@ -129,28 +131,28 @@ public class OAuth2ReactiveAuthorizationServerSecurityConfig {
     }
 
     // @Override
-    public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
-        security.tokenKeyAccess("permitAll()")
-                .checkTokenAccess("isAuthenticated()")
-                .allowFormAuthenticationForClients();
-    }
-
-
-    //@Override
-    public void configure(ClientDetailsServiceConfigurer clients) throws Exception {
-        clients.inMemory()
-                .withClient("app-1")
-                .secret(passwordEncoder.encode("123456"))
-                .authorizedGrantTypes("password", "implicit", "authorization_code", "refresh_token", "client_credentials")
-                .authorities("uaa.resource")
-                .scopes("openid", "profile", "email", "resource.read")
-                .resourceIds("example-spring-security-oauth2-resource-server")
-                // 自动授权，无需人工手动点击 approve
-                .autoApprove(true)
-                .redirectUris("http://localhost:8080/login/oauth2/code/gateway")
-                .accessTokenValiditySeconds(120)
-                .refreshTokenValiditySeconds(240000);
-    }
+//    public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
+//        security.tokenKeyAccess("permitAll()")
+//                .checkTokenAccess("isAuthenticated()")
+//                .allowFormAuthenticationForClients();
+//    }
+//
+//
+//    //@Override
+//    public void configure(ClientDetailsServiceConfigurer clients) throws Exception {
+//        clients.inMemory()
+//                .withClient("app-1")
+//                .secret(passwordEncoder.encode("123456"))
+//                .authorizedGrantTypes("password", "implicit", "authorization_code", "refresh_token", "client_credentials")
+//                .authorities("uaa.resource")
+//                .scopes("openid", "profile", "email", "resource.read")
+//                .resourceIds("example-spring-security-oauth2-resource-server")
+//                // 自动授权，无需人工手动点击 approve
+//                .autoApprove(true)
+//                .redirectUris("http://localhost:8080/login/oauth2/code/gateway")
+//                .accessTokenValiditySeconds(120)
+//                .refreshTokenValiditySeconds(240000);
+//    }
 
 
 }
